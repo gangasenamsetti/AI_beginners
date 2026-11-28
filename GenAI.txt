@@ -1,0 +1,245 @@
+GenAI
+*It creates new content such as generating images,audio,video
+
+
+Generative AI vs Traditional AI
+*Traditional AI->when user asks a query it understands and simply predicts the answer
+*Generative AI -> we can generate images,code,text, audio and it creates new content
+
+Traditional AI vs Deep Learning
+Traditional Machine Learning requires humans to identify important features from data, whereas Deep Learning automatically learns features using neural networks. Traditional ML generally works well with smaller structured datasets, while Deep Learning is useful for complex tasks like image recognition, speech recognition and natural language processing.
+
+
+Difference btw AI, ML,DL, GenAI
+*AI is the broad concept of machines performing tasks that typically require human intelligence, such as reasoning, decision-making, and problem-solving.
+*ML is a subset of AI in which computers learn patterns from data and use them to make predictions or decisions
+*DL is a subset of ML that uses neural networks with multiple layers to learn complex patterns, often from large amounts of data.
+*GenAI is AI that generates new content, such as text, images, code, audio, and video, based on patterns learned during training.
+
+NLP
+*Natural Language Processing (NLP) is a field of AI that enables computers to process and understand human language. GenAI models use NLP techniques for tasks such as summarization, translation, and question answering.
+
+
+What are some limitations of GenAI?
+
+Hallucinations or incorrect answers
+
+Bias in generated content
+
+Outdated or incomplete knowledge
+
+High computational cost
+
+Privacy and security risks
+
+Difficulty reliably handling complex reasoning
+                  
+
+         LLM
+*LLM stands for Large Language Model.
+*It is an AI model trained on a massive amount of text data to understand, generate, summarize, translate, and answer questions in human language.
+*Example: chatgpt, gemini, claude
+* measure to performance of an LLM - perplexity, Accuracy, F1 score
+
+Transformer architecture
+*A Transformer Architecture is the deep learning architecture that powers modern LLMs such as ChatGPT (GPT), Gemini, Claude, and Llama
+*The key idea is that instead of reading words one by one, the transformer looks at all words simultaneously and learns how they relate to each other using a mechanism called Self-Attention.
+
+LLM process flow
+*sentence -> tokenization -> embedding layer -> positional encoding -> multi head self attention -> feed forward network ->generated response
+
+Step 1. before passing texts into the model to process, you must first tokenize the words.
+
+Step 2. Once the input is represented as numbers, you can pass it to the embedding layer. This layer is a trainable vector embedding space, a high-dimensional space where each token is represented as a vector and occupies a unique location within that space.
+
+Step 3. As you add the token vectors into the base of the encoder or the decoder, you also add positional encoding. By adding the positional encoding, you preserve the information about the word order and don’t lose the relevance of the position of the word in the sentence.
+
+Step 4. Once you’ve summed the input tokens and the positional encodings, you pass the resulting vectors to the self-attention layer.
+
+Step 5. The self-attention weights that are learned during training and stored in these layers reflect the importance of each word in that input sequence to all other words in the sequence.
+
+Step 6. Now that all of the attention weights have been applied to your input data, the output is processed through a fully-connected feed-forward network.
+
+Step 7. The output of this layer is a vector of logits proportional to the probability score for each and every token in the tokenizer dictionary.
+
+Step 8. You can then pass these logits to a final softmax layer, where they are normalized into a probability score for each word. This output includes a probability for every single word in the vocabulary, so there’s likely to be thousands of scores here.
+
+Step 9. One single token will have a score higher than the rest. This is the most likely predicted token.
+
+
+Tokenization
+*Tokenization converts raw text into smaller units called tokens, which can be words, subwords, or characters.
+*Tokens: The basic units of text processed by an LLM 
+
+Context Window: The maximum number of tokens an LLM can process at once
+Prompt Engineering
+* It is a technique for designing effective prompts to guide LLM outputs
+
+
+Embedding
+*Embeddings are numerical vectors that represent the semantic meaning of text or other data. Similar meanings tend to have vectors that are closer together in the embedding space.
+
+What is a Transformer?
+*A Transformer is a neural network architecture that uses attention mechanisms to process relationships between tokens. It is the foundation of many modern LLMs.
+
+Encoder ->understands input
+Decoder ->predicts the output
+Embeddings ->represent tokens as numerical vectors
+
+
+
+What is the difference between GPT and BERT?
+*GPT-style models are commonly used for generating text through next-token prediction. BERT is an encoder-based model designed to learn bidirectional text representations and is often used for classification and extraction tasks.
+
+What is chunking, and why is it important?
+*Chunking divides large documents into smaller pieces. It improves retrieval by allowing the system to find specific relevant sections instead of passing entire documents to the LLM.
+
+
+What is a vector database?
+A vector database stores and searches vector embeddings using similarity or other retrieval techniques.
+Examples include FAISS, Chroma, Pinecone, and Weaviate.
+
+What is semantic search?
+Semantic search retrieves information based on meaning rather than relying only on exact keyword matches.
+
+
+What is the difference between keyword search and vector search?
+*Keyword search finds matching terms. Vector search finds semantically similar content based on embeddings. Hybrid search combines both approaches.
+
+
+Hybrid Search -> combines vector search and keyword search  to return most relevant documents or chunks to query
+
+
+What are Query, Key, and Value in attention?
+
+Query (Q): Represents what a token is looking for.
+
+Key (K): Represents information used to determine relevance.
+
+Value (V): Contains information that is combined according to the attention scores.
+
+
+
+Self Attention
+self-attention processes all tokens in parallel and calculates how much weight or "attention" every token should assign to every other token in the sequence.
+
+
+
+*Due to limitation of hallucination in LLM , RAG was introduced
+
+
+                               RAG(Retrieval Augmented Generation)
+*Retrieval-Augmented Generation (RAG) is an AI framework that connects Large Language Models (LLMs) to external knowledge sources—such as databases, internal company documents, or web search—to generate accurate, up-to-date, and contextually grounded answers.
+*Document Store ──► Text Chunking ──► Embedding Model ──► Vector Database (Store Vectors)
+
+Document Ingestion & Chunking: Raw documents (PDFs, docs, databases) are split into smaller text blocks (e.g., 500 tokens with 50-token overlap).
+
+Embedding Generation: A specialized embedding model converts each text chunk into a high-dimensional vector (dense numerical array) representing its semantic meaning.
+
+Indexing: Vectors are stored in a Vector Database (e.g., Pinecone, Milvus, Qdrant, Pgvector) indexed for fast similarity search.
+
+Retrieval: When a user asks a question, the query is converted into a vector. A similarity search (e.g., Cosine Similarity or Nearest Neighbor) retrieves the Top-$K$ most relevant text chunks.
+
+Augmentation & Generation: The retrieved text chunks are injected into a structured prompt alongside the original query, instructing the LLM to answer only using the provided context.
+
+
+
+What is the difference between Fine-Tuning and RAG, and how do you decide which one to use?
+Use RAG when your primary requirement is factual accuracy, data recency, or access to private enterprise documents where source citations are needed. RAG keeps knowledge external and easily updateable.
+Use Fine-Tuning when you need to adapt the model's behavior, tone, style, or output structure (e.g., enforcing valid JSON output). Use Fine-Tuning: When you need to change how the model behaves, thinks, or formats its responses, or when you want to distill capability into a smaller, cheaper model.
+
+
+How do you evaluate a RAG system quantitatively?
+Model Answer:
+
+Evaluating RAG requires assessing both retrieval and generation using the RAG Triad framework:
+
+Context Relevance (Retrieval Metric): Are the retrieved chunks actually relevant to the user's query?
+
+Groundedness / Faithfulness (Generation Metric): Is the generated answer strictly derived from the retrieved context without making up facts?
+
+Answer Relevance (Generation Metric): Does the generated answer directly address the user's question?
+
+
+What is reranking in RAG?
+Reranking evaluates the initially retrieved results using a more detailed relevance model and reorders them so the most useful chunks appear first.
+
+How do you reduce hallucinations in RAG?
+*Retrieve relevant, high-quality documents.
+*Use clear prompts that instruct the model to rely on provided context.
+
+What happens if RAG retrieves irrelevant documents?
+The LLM may generate an incorrect or irrelevant answer. I would investigate chunking, embedding quality, retrieval parameters, metadata filters, and reranking, then evaluate the changes on test queries.
+
+
+Fine-tuning is the process of taking a pre-trained Large Language Model (LLM)—which already understands general language, grammar, and world knowledge—and training it further on a specialized, smaller dataset to adapt its behavior, style, or task performance.
+
+
+                  │          What is your primary need?          │
+                  └──────────────────────┬───────────────────────┘
+                                         │
+                 ┌───────────────────────┴───────────────────────┐
+                 ▼                                               ▼
+     [ Accessing External Facts ]                     [ Changing Behavior / Style ]
+     (Real-time data, private docs)                   (JSON formatting, tone, syntax)
+                 │                                               │
+                 ▼                                               ▼
+          Use RAG (Retrieval)                            Use Fine-Tuning
+
+
+PEFT  -> PEFT is a technique of fine tuning where we avoid training all model parameters instead train on small number of parameters
+
+PEFT Techniques -> LoRA and QLoRA
+
+*LoRA ->Low Rank Adaption ->It freezes original weight and introduces small low rank matrices and trains only on those matrices
+*QLoRA ->Quantized Low Rank Adaption  ->combines quantization with LoRA. It reduces memory space
+
+
+
+Pre-training and Fine- tuning
+*pre training teaches LLM general patterns and knowledge
+*Fine tuning -> further trains a model to perform specific task
+
+
+    
+What is prompt engineering?
+Prompt engineering is the process of designing instructions and context to guide an LLM toward accurate, relevant, and well-formatted responses.
+
+What is zero-shot prompting?
+Asking a model to perform a task without giving examples in the prompt.
+
+
+What is few-shot prompting?
+Providing a few examples in the prompt to demonstrate the expected task or output format.
+
+What is chain-of-thought prompting?
+It is a prompting approach intended to encourage step-by-step problem solving
+
+
+                                                                       GenAi frameworks and tools
+
+
+What is an agent in GenAI?
+An agent is a system that uses an LLM to choose actions, often involving tools, based on a task and available information. Some agents can perform multiple steps before returning a result.
+
+What is an LLM API?
+
+An LLM API allows an application to send prompts or messages to a language model and receive generated responses.
+
+What is Hugging Face?
+
+Hugging Face provides libraries, pretrained models, datasets, and tools for machine learning and NLP. Its Transformers library supports many pretrained language models.
+
+
+What is LangChain?
+
+LangChain is a framework for building applications powered by language models, including applications that connect prompts, models, retrievers, tools, and other components.
+
+
+
+
+
+
+
+
+
