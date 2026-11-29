@@ -223,18 +223,74 @@ What is an agent in GenAI?
 An agent is a system that uses an LLM to choose actions, often involving tools, based on a task and available information. Some agents can perform multiple steps before returning a result.
 
 What is an LLM API?
-
 An LLM API allows an application to send prompts or messages to a language model and receive generated responses.
 
-What is Hugging Face?
 
+What is Hugging Face?
 Hugging Face provides libraries, pretrained models, datasets, and tools for machine learning and NLP. Its Transformers library supports many pretrained language models.
 
 
 What is LangChain?
-
 LangChain is a framework for building applications powered by language models, including applications that connect prompts, models, retrievers, tools, and other components.
 
+What are the different document chunking strategies, and how would you choose one for different use cases?
+*Document chunking is the process of splitting a large document into smaller pieces of text called chunks.
+Suppose you have a 100-page PDF containing financial information. You want to build an AI chatbot that answers questions from that PDF.
+If you send the entire document to an LLM every time:
+- It may exceed the model's context window.
+- Processing can become expensive.
+- Retrieving relevant information becomes difficult.
+
+Different document chunking strategies
+1.Fixed-size chunking   ->  In this method, we split a document into chunks based on a fixed number of characters or tokens.
+For example, suppose a document contains 1,000 words and we decide to create chunks of 200 words each.
+It creates:
+- Chunk 1: Words 1–200
+- Chunk 2: Words 201–400
+- Chunk 3: Words 401–600
+- Chunk 4: Words 601–800
+- Chunk 5: Words 801–1000
+2. sentence based chunking  ->  we split the document based on complete sentences rather than an arbitrary number of characters
+Python is a programming language. It is easy to learn. It is widely used in AI."
+
+Possible chunks:
+- Chunk 1: Python is a programming language.
+- Chunk 2: It is easy to learn.
+- Chunk 3: It is widely used in AI.
+
+3. Recursive Chubking
+In this method, we split the document using a hierarchy of separators.
+For example:
+1. First, try splitting by headings or paragraphs.
+2. If a section is too large, split it by sentences.
+3. If a sentence is still too large, split it by smaller separators.
+and many more
+
+
+Which embedding models and vector databases have you used in your projects?
+*Embedding models convert text into vectors, which help us find semantically similar content.
+Embedding model       	Provider
+text-embedding-3-small	OpenAI
+text-embedding-3-large	OpenAI
+all-MiniLM-L6-v2	Sentence Transformers
+BGE-small / BGE-large	BAAI
+E5-small / E5-large	Microsoft
+Gemini Embedding	Google
+*we use vector databases to retrieve relevant document chunks based on semantic similarity.
+ex:chromaDB,pinecone
+
+How does Agentic AI differ from a traditional RAG application?
+traditional RAG retrieves information and generates an answer, whereas Agentic AI can make decisions, plan steps, and take actions to achieve a goal.
+
+What is the difference between an AI agent and a multi-agent system?
+The main difference is that an AI agent is a single intelligent system that performs tasks, whereas a multi-agent system consists of multiple AI agents working together to complete a bigger task.
+
+how do you evaluate quality of RAG and which metrics do you see?
+For retrieval, I use Context Precision, Context Recall, Hit Rate and MRR to check whether the system retrieves relevant document chunks.
+
+For generation, I use Faithfulness, Answer Relevancy and Answer Correctness to check whether the LLM generates accurate answers based on the retrieved context.
+
+I also monitor latency, response time, token usage(no of tokens used by LLM), cost and error rate to evaluate production performance.
 
 
 
