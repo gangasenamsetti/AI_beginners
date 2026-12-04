@@ -231,7 +231,22 @@ Hugging Face provides libraries, pretrained models, datasets, and tools for mach
 
 
 What is LangChain?
-LangChain is a framework for building applications powered by language models, including applications that connect prompts, models, retrievers, tools, and other components.
+"LangChain is a framework used to build LLM-powered applications. It provides reusable components to connect language models with prompts, external tools, APIs, document loaders, retrievers and vector databases. It is commonly used for building chatbots and RAG applications."
+LangChain: Helps build LLM applications by connecting different components together.
+Example:
+Imagine you want to build an AI chatbot that answers questions from PDF documents.
+
+Without LangChain, you may need to write separate code to:
+- Read PDF documents.
+- Split documents into chunks.
+- Generate embeddings.
+- Store embeddings in a vector database.
+- Retrieve relevant information.
+- Send the information to an LLM.
+- Generate an answer.
+LangChain provides reusable components to connect these steps
+with the help of lang chain we can do all the above steps
+
 
 What are the different document chunking strategies, and how would you choose one for different use cases?
 *Document chunking is the process of splitting a large document into smaller pieces of text called chunks.
@@ -282,15 +297,46 @@ ex:chromaDB,pinecone
 How does Agentic AI differ from a traditional RAG application?
 traditional RAG retrieves information and generates an answer, whereas Agentic AI can make decisions, plan steps, and take actions to achieve a goal.
 
+
 What is the difference between an AI agent and a multi-agent system?
 The main difference is that an AI agent is a single intelligent system that performs tasks, whereas a multi-agent system consists of multiple AI agents working together to complete a bigger task.
 
+
 how do you evaluate quality of RAG and which metrics do you see?
 For retrieval, I use Context Precision, Context Recall, Hit Rate and MRR to check whether the system retrieves relevant document chunks.
-
 For generation, I use Faithfulness, Answer Relevancy and Answer Correctness to check whether the LLM generates accurate answers based on the retrieved context.
-
 I also monitor latency, response time, token usage(no of tokens used by LLM), cost and error rate to evaluate production performance.
+
+
+what is prompt injection?
+Prompt injection is a security attack in which an attacker provides malicious instructions to an AI application to manipulate its behavior or override its intended instructions. It can be direct, where the user enters malicious prompts, or indirect, where malicious instructions are hidden in external documents, webpages or emails. We can reduce the risk using input validation, instruction separation, access control, output validation, tool restrictions and human approval for sensitive actions
+Types:
+1.Direct -> direct malicilous instructions or prompts to application
+2.Indirect ->malicious inst in pdf,email etc
+
+How would you protect an enterprise GenAI application against prompt injection?
+1. Input Validation and Sanitization
+- Validate user inputs before sending them to the LLM.
+- Detect suspicious or malicious instructions.
+
+2.Secure RAG Applications
+In RAG (Retrieval-Augmented Generation) applications, the LLM retrieves information from documents, databases or vector stores.
+An attacker may insert malicious instructions inside a PDF or webpage.
+To protect the application:
+- Scan uploaded documents.
+- Treat retrieved content as untrusted.
+
+3.Restrict Tool and API Access
+This is especially important for Agentic AI applications.
+If prompt injection manipulates the agent, it may attempt unauthorized actions.
+Allow only approved tools.
+Restrict API permissions.
+Validate tool arguments.
+
+4.Output Validation and Monitoring
+Before returning the LLM response:
+- Check for sensitive information.
+- Apply data-loss prevention (DLP) rules.
 
 
 
